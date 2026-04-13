@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Franchisé — Villacreces Consulting</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBFMEMxQSIvPjxyZWN0IHg9IjUiIHk9IjkiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjNkI0N0ZGIi8+PHJlY3QgeD0iNSIgeT0iMTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjOEI2QkZGIi8+PHJlY3QgeD0iNSIgeT0iMjEiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiM2QjQ3RkYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTYiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCNDdGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIxNiIgcj0iMiIgZmlsbD0iIzhCNkJGRiIvPjwvc3ZnPg==">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --v: #6B47FF;
+    --v2: #8B6BFF;
+    --v3: #4B2FDF;
+    --vl: #F0ECFF;
+    --vll: #FAF9FF;
+    --dark: #0E0C1A;
+    --dark2: #1C1830;
+    --gray: #6B6880;
+    --gray2: #9997A8;
+    --border: #E4E0F4;
+    --white: #ffffff;
+    --success: #22C87A;
+    --r: 12px;
+    --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F5FF;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(107,71,255,0.3);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--v2); }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: var(--gray2);
+    font-family: 'Syne', sans-serif;
+  }
+  .progress-bar-outer {
+    width: 120px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: var(--v2);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 64px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse at center, rgba(107,71,255,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(107,71,255,0.15);
+    border: 1px solid rgba(107,71,255,0.35);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    color: var(--v2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em { color: var(--v2); font-style: normal; }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-meta-item .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(107,71,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* ── LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── SECTION BLOCK ── */
+  .section-block {
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section-block.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-number {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--v);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .section-emoji { font-size: 18px; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .q-card:focus-within {
+    border-color: var(--v);
+    box-shadow: 0 0 0 3px rgba(107,71,255,0.08);
+  }
+  .q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .q-required { color: var(--v); margin-left: 2px; }
+  .q-hint {
+    font-size: 12px;
+    color: var(--gray2);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* TEXT / TEXTAREA */
+  .q-input, .q-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    background: var(--vll);
+    outline: none;
+    transition: border-color var(--transition);
+    resize: vertical;
+  }
+  .q-input:focus, .q-textarea:focus {
+    border-color: var(--v);
+    background: white;
+  }
+  .q-textarea { min-height: 90px; line-height: 1.6; }
+  .q-input::placeholder, .q-textarea::placeholder { color: var(--gray2); }
+
+  /* CHECKBOXES */
+  .checkbox-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .checkbox-grid.cols-1 { grid-template-columns: 1fr; }
+  .checkbox-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .checkbox-grid.cols-4 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+  .cb-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 13.5px;
+    color: var(--dark);
+    user-select: none;
+    background: var(--vll);
+  }
+  .cb-label:hover { border-color: var(--v2); background: var(--vl); }
+  .cb-label input[type="checkbox"], .cb-label input[type="radio"] { display: none; }
+  .cb-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+    background: white;
+  }
+  .cb-label input:checked ~ .cb-box {
+    background: var(--v);
+    border-color: var(--v);
+  }
+  .cb-label input:checked ~ .cb-box::after {
+    content: '';
+    width: 5px; height: 9px;
+    border: 2px solid white;
+    border-top: none; border-left: none;
+    transform: rotate(42deg) translateY(-1px);
+    display: block;
+  }
+  .cb-label.radio-style .cb-box { border-radius: 50%; }
+  .cb-label input:checked ~ .cb-box.radio-inner { background: var(--v); border-color: var(--v); }
+  .cb-label input:checked ~ .cb-box.radio-inner::after {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: white;
+    display: block;
+  }
+  .cb-label.selected {
+    border-color: var(--v);
+    background: var(--vl);
+    color: var(--v3);
+    font-weight: 500;
+  }
+
+  /* SCALE */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray2);
+    margin-top: 4px;
+    padding: 0 2px;
+  }
+  .scale-btn {
+    flex: 1;
+    height: 42px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--vll);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .scale-btn:hover { border-color: var(--v2); color: var(--v); background: var(--vl); }
+  .scale-btn.active { border-color: var(--v); background: var(--v); color: white; }
+
+  /* RANKING */
+  .rank-list { display: flex; flex-direction: column; gap: 8px; }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--vll);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: grab;
+    font-size: 13.5px;
+    transition: all var(--transition);
+    user-select: none;
+  }
+  .rank-item:active { cursor: grabbing; }
+  .rank-item.dragging { opacity: 0.5; border-style: dashed; }
+  .rank-item.drag-over { border-color: var(--v); background: var(--vl); }
+  .rank-badge {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--v);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .rank-drag-icon { color: var(--gray2); font-size: 16px; margin-left: auto; }
+
+  /* SUBMIT SECTION */
+  .submit-section {
+    background: var(--dark);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(107,71,255,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .submit-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .submit-section p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 28px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--v);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-submit:hover { background: var(--v2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(107,71,255,0.35); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit .arrow { transition: transform var(--transition); }
+  .btn-submit:hover .arrow { transform: translateX(4px); }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+  }
+  .success-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(34,200,122,0.15);
+    border: 2px solid var(--success);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+  }
+  .success-screen h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .success-screen p { font-size: 15px; color: var(--gray); max-width: 420px; margin: 0 auto; }
+
+  /* IDENTITY ROW */
+  .identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) {
+    .identity-grid { grid-template-columns: 1fr; }
+    .checkbox-grid.cols-2 { grid-template-columns: 1fr; }
+    .scale-row { gap: 5px; }
+    .scale-btn { font-size: 13px; }
+    .hero { padding: 40px 20px 52px; }
+    .submit-section { padding: 28px 20px; }
+  }
+
+  .identity-field { display: flex; flex-direction: column; gap: 6px; }
+  .identity-field label { font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTION NAV DOTS */
+  .section-nav {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 50;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .nav-dot.active { background: var(--v); transform: scale(1.4); }
+  @media (max-width: 960px) { .section-nav { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Villacreces <span>Consulting</span></div>
+    <div class="progress-wrap">
+      <span class="progress-text" id="progressText">0 / 9 sections</span>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Étude de faisabilité confidentielle</div>
+  <h1>Questionnaire <em>Franchisé</em><br>FranchiseOS</h1>
+  <p>Aidez-nous à comprendre votre quotidien pour co-construire l'outil de gestion qui manque à votre réseau.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="icon">🕐</div>20 – 30 min</div>
+    <div class="hero-meta-item"><div class="icon">🔒</div>100 % confidentiel</div>
+    <div class="hero-meta-item"><div class="icon">📋</div>9 sections</div>
+  </div>
+</div>
+
+<!-- SECTION NAV -->
+<nav class="section-nav" id="sectionNav"></nav>
+
+<!-- MAIN -->
+<main class="main">
+<form id="mainForm">
+
+  <!-- ── SECTION 1 ── -->
+  <div class="section-block" data-section="1">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <span class="section-emoji">👤</span>
+      <div class="section-title">Informations générales</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Votre identité <span class="q-required">*</span></div>
+      <div class="identity-grid">
+        <div class="identity-field">
+          <label>Nom & Prénom</label>
+          <input class="q-input" name="nom" type="text" placeholder="ex. Jean Dupont" required>
+        </div>
+        <div class="identity-field">
+          <label>Enseigne / Réseau</label>
+          <input class="q-input" name="enseigne" type="text" placeholder="ex. Enjoy Tacos">
+        </div>
+        <div class="identity-field">
+          <label>Ville du restaurant</label>
+          <input class="q-input" name="ville" type="text" placeholder="ex. Libourne">
+        </div>
+        <div class="identity-field">
+          <label>Date d'ouverture</label>
+          <input class="q-input" name="ouverture" type="text" placeholder="ex. Mars 2022">
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Depuis combien d'années êtes-vous franchisé(e) ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="anciennete"><div class="cb-box radio-inner"></div>Moins d'1 an</label>
+        <label class="cb-label radio-style"><input type="radio" name="anciennete"><div class="cb-box radio-inner"></div>1 à 3 ans</label>
+        <label class="cb-label radio-style"><input type="radio" name="anciennete"><div class="cb-box radio-inner"></div>3 à 5 ans</label>
+        <label class="cb-label radio-style"><input type="radio" name="anciennete"><div class="cb-box radio-inner"></div>Plus de 5 ans</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Gérez-vous plusieurs restaurants ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="nbRestaurants"><div class="cb-box radio-inner"></div>Non, un seul</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbRestaurants"><div class="cb-box radio-inner"></div>Oui, 2 restaurants</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbRestaurants"><div class="cb-box radio-inner"></div>Oui, 3 à 5 restaurants</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbRestaurants"><div class="cb-box radio-inner"></div>Plus de 5 restaurants</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Avez-vous des associés ou êtes-vous seul(e) à la tête du/des restaurant(s) ?</div>
+      <textarea class="q-textarea" name="associes" placeholder="Décrivez votre situation..."></textarea>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="section-block" data-section="2">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <span class="section-emoji">👥</span>
+      <div class="section-title">Équipe & ressources humaines</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Combien d'employés avez-vous au total ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="nbEmployes"><div class="cb-box radio-inner"></div>Moins de 5</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbEmployes"><div class="cb-box radio-inner"></div>5 à 10</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbEmployes"><div class="cb-box radio-inner"></div>11 à 20</label>
+        <label class="cb-label radio-style"><input type="radio" name="nbEmployes"><div class="cb-box radio-inner"></div>Plus de 20</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quels types de contrats avez-vous principalement ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>CDI</label>
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>CDD</label>
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>Contrats étudiants</label>
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>Extra / intérimaires</label>
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>Apprentis</label>
+        <label class="cb-label"><input type="checkbox" name="contrats"><div class="cb-box"></div>Autre</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment créez-vous et communiquez-vous les plannings ?</div>
+      <div class="q-hint">Méthode actuelle : Excel, papier, application, WhatsApp…</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="planningMethode"><div class="cb-box radio-inner"></div>Excel / Google Sheets</label>
+        <label class="cb-label radio-style"><input type="radio" name="planningMethode"><div class="cb-box radio-inner"></div>WhatsApp / Messenger</label>
+        <label class="cb-label radio-style"><input type="radio" name="planningMethode"><div class="cb-box radio-inner"></div>Logiciel dédié (Skello…)</label>
+        <label class="cb-label radio-style"><input type="radio" name="planningMethode"><div class="cb-box radio-inner"></div>Papier / tableau mural</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Combien de temps par semaine consacrez-vous aux plannings ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="tempsPlannings"><div class="cb-box radio-inner"></div>< 30 min</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsPlannings"><div class="cb-box radio-inner"></div>30 min – 1h</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsPlannings"><div class="cb-box radio-inner"></div>1h – 2h</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsPlannings"><div class="cb-box radio-inner"></div>> 2h</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment gérez-vous les absences et remplacements de dernière minute ?</div>
+      <textarea class="q-textarea" name="absences" placeholder="Décrivez votre processus actuel..."></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quel est votre taux de turnover sur les 12 derniers mois ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="turnover"><div class="cb-box radio-inner"></div>< 20 %</label>
+        <label class="cb-label radio-style"><input type="radio" name="turnover"><div class="cb-box radio-inner"></div>20 – 40 %</label>
+        <label class="cb-label radio-style"><input type="radio" name="turnover"><div class="cb-box radio-inner"></div>40 – 60 %</label>
+        <label class="cb-label radio-style"><input type="radio" name="turnover"><div class="cb-box radio-inner"></div>> 60 %</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Utilisez-vous un logiciel de paie ? Si oui, lequel ?</div>
+      <input class="q-input" name="logicielPaie" type="text" placeholder="ex. Silae, Sage, PayFit, cabinet comptable…">
+    </div>
+  </div>
+
+  <!-- ── SECTION 3 ── -->
+  <div class="section-block" data-section="3">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <span class="section-emoji">💰</span>
+      <div class="section-title">Suivi financier & caisse</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quel logiciel de caisse utilisez-vous ?</div>
+      <input class="q-input" name="logicielCaisse" type="text" placeholder="ex. Zelty, Lightspeed, Popina, caisse réseau…">
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment consultez-vous votre CA au quotidien ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="consultCA"><div class="cb-box radio-inner"></div>Directement sur la caisse</label>
+        <label class="cb-label radio-style"><input type="radio" name="consultCA"><div class="cb-box radio-inner"></div>Application mobile du logiciel</label>
+        <label class="cb-label radio-style"><input type="radio" name="consultCA"><div class="cb-box radio-inner"></div>Export Excel manuel</label>
+        <label class="cb-label radio-style"><input type="radio" name="consultCA"><div class="cb-box radio-inner"></div>Je ne le consulte pas chaque jour</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Savez-vous en temps réel si vous êtes en ligne avec vos objectifs de rentabilité ?</div>
+      <div class="checkbox-grid cols-1">
+        <label class="cb-label radio-style"><input type="radio" name="rentabiliteRT"><div class="cb-box radio-inner"></div>Oui, j'ai un tableau de bord</label>
+        <label class="cb-label radio-style"><input type="radio" name="rentabiliteRT"><div class="cb-box radio-inner"></div>Partiellement</label>
+        <label class="cb-label radio-style"><input type="radio" name="rentabiliteRT"><div class="cb-box radio-inner"></div>Non, je calcule en fin de mois</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment suivez-vous vos coûts matières (food cost) ?</div>
+      <textarea class="q-textarea" name="foodCost" placeholder="Fréquence de calcul, outil utilisé, niveau de précision…"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quels indicateurs financiers consultez-vous le plus régulièrement ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>CA journalier</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Ticket moyen</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Coût matières</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Masse salariale</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Marge brute</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>EBITDA</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4 ── -->
+  <div class="section-block" data-section="4">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <span class="section-emoji">📦</span>
+      <div class="section-title">Stocks & approvisionnements</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment gérez-vous vos stocks aujourd'hui ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="gestionStocks"><div class="cb-box radio-inner"></div>Inventaire papier</label>
+        <label class="cb-label radio-style"><input type="radio" name="gestionStocks"><div class="cb-box radio-inner"></div>Excel / Google Sheets</label>
+        <label class="cb-label radio-style"><input type="radio" name="gestionStocks"><div class="cb-box radio-inner"></div>Module caisse</label>
+        <label class="cb-label radio-style"><input type="radio" name="gestionStocks"><div class="cb-box radio-inner"></div>Logiciel dédié</label>
+        <label class="cb-label radio-style"><input type="radio" name="gestionStocks"><div class="cb-box radio-inner"></div>De tête / à l'intuition</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">À quelle fréquence faites-vous vos inventaires ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="freqInventaire"><div class="cb-box radio-inner"></div>Quotidiennement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqInventaire"><div class="cb-box radio-inner"></div>Hebdomadairement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqInventaire"><div class="cb-box radio-inner"></div>Bimensuellement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqInventaire"><div class="cb-box radio-inner"></div>Mensuellement</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Avez-vous déjà eu des ruptures en plein service ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="ruptures"><div class="cb-box radio-inner"></div>Jamais</label>
+        <label class="cb-label radio-style"><input type="radio" name="ruptures"><div class="cb-box radio-inner"></div>< 1 fois par mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="ruptures"><div class="cb-box radio-inner"></div>1 à 3 fois par mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="ruptures"><div class="cb-box radio-inner"></div>> 3 fois par mois</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment passez-vous vos commandes fournisseurs ?</div>
+      <div class="q-hint">Portail fournisseur, téléphone, email… Précisez vos principaux fournisseurs.</div>
+      <textarea class="q-textarea" name="commandes" placeholder="Décrivez votre processus de commande…"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Estimez-vous votre niveau de pertes / gaspillage alimentaire ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="gaspillage"><div class="cb-box radio-inner"></div>Faible (< 2 % du CA)</label>
+        <label class="cb-label radio-style"><input type="radio" name="gaspillage"><div class="cb-box radio-inner"></div>Modéré (2 – 5 % du CA)</label>
+        <label class="cb-label radio-style"><input type="radio" name="gaspillage"><div class="cb-box radio-inner"></div>Élevé (> 5 % du CA)</label>
+        <label class="cb-label radio-style"><input type="radio" name="gaspillage"><div class="cb-box radio-inner"></div>Je ne mesure pas</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5 ── -->
+  <div class="section-block" data-section="5">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <span class="section-emoji">📊</span>
+      <div class="section-title">Relation & reporting franchiseur</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quels reportings le franchiseur vous demande-t-il de produire ?</div>
+      <textarea class="q-textarea" name="reportingNature" placeholder="Nature des informations demandées (CA, qualité, RH, hygiène…)"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">À quelle fréquence transmettez-vous ces reportings ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="freqReporting"><div class="cb-box radio-inner"></div>Quotidiennement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqReporting"><div class="cb-box radio-inner"></div>Hebdomadairement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqReporting"><div class="cb-box radio-inner"></div>Mensuellement</label>
+        <label class="cb-label radio-style"><input type="radio" name="freqReporting"><div class="cb-box radio-inner"></div>Trimestriellement</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quel format utilisez-vous pour transmettre ces reportings ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="formatReporting"><div class="cb-box radio-inner"></div>Excel envoyé par email</label>
+        <label class="cb-label radio-style"><input type="radio" name="formatReporting"><div class="cb-box radio-inner"></div>Portail en ligne du franchiseur</label>
+        <label class="cb-label radio-style"><input type="radio" name="formatReporting"><div class="cb-box radio-inner"></div>Application mobile réseau</label>
+        <label class="cb-label radio-style"><input type="radio" name="formatReporting"><div class="cb-box radio-inner"></div>Autre</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Combien de temps prend la préparation de ces reportings ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="tempsReporting"><div class="cb-box radio-inner"></div>< 30 min</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsReporting"><div class="cb-box radio-inner"></div>30 min – 1h</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsReporting"><div class="cb-box radio-inner"></div>1h – 2h</label>
+        <label class="cb-label radio-style"><input type="radio" name="tempsReporting"><div class="cb-box radio-inner"></div>> 2h</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Comment se passent vos audits / visites du franchiseur ?</div>
+      <textarea class="q-textarea" name="audits" placeholder="Points souvent soulevés, difficultés rencontrées…"></textarea>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6 ── -->
+  <div class="section-block" data-section="6">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <span class="section-emoji">💻</span>
+      <div class="section-title">Outils numériques actuels</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quels outils numériques utilisez-vous au quotidien ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Excel / Google Sheets</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>WhatsApp / Messenger</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Google Drive</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Logiciel de planning</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Application réseau franchiseur</label>
+        <label class="cb-label"><input type="checkbox"><div class="cb-box"></div>Aucun outil structuré</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Sur quel support préférez-vous gérer votre restaurant ?</div>
+      <div class="checkbox-grid cols-4">
+        <label class="cb-label radio-style"><input type="radio" name="supportPref"><div class="cb-box radio-inner"></div>Smartphone</label>
+        <label class="cb-label radio-style"><input type="radio" name="supportPref"><div class="cb-box radio-inner"></div>Tablette</label>
+        <label class="cb-label radio-style"><input type="radio" name="supportPref"><div class="cb-box radio-inner"></div>Ordi portable</label>
+        <label class="cb-label radio-style"><input type="radio" name="supportPref"><div class="cb-box radio-inner"></div>Ordi fixe</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Avez-vous du Wi-Fi stable dans votre établissement ?</div>
+      <div class="checkbox-grid cols-1">
+        <label class="cb-label radio-style"><input type="radio" name="wifi"><div class="cb-box radio-inner"></div>Oui, Wi-Fi partout + smartphones équipe</label>
+        <label class="cb-label radio-style"><input type="radio" name="wifi"><div class="cb-box radio-inner"></div>Wi-Fi partout mais pas de smartphones équipe</label>
+        <label class="cb-label radio-style"><input type="radio" name="wifi"><div class="cb-box radio-inner"></div>Wi-Fi partiel</label>
+        <label class="cb-label radio-style"><input type="radio" name="wifi"><div class="cb-box radio-inner"></div>Non</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Avez-vous déjà utilisé un SaaS ou application de gestion restaurant ? Lequel et pourquoi l'avez-vous arrêté ?</div>
+      <textarea class="q-textarea" name="saasPassé" placeholder="Nom de l'outil, raison de l'abandon…"></textarea>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7 ── -->
+  <div class="section-block" data-section="7">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <span class="section-emoji">🔥</span>
+      <div class="section-title">Points de friction & priorités</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Si vous pouviez supprimer UNE seule tâche de votre semaine, laquelle serait-ce ?</div>
+      <textarea class="q-textarea" name="tacheSupprimer" placeholder="Soyez le plus précis possible…"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Classez ces problématiques par ordre de priorité <span class="q-hint" style="display:inline">(glissez-déposez)</span></div>
+      <div class="q-hint">1 = la plus douloureuse pour vous</div>
+      <div class="rank-list" id="rankList">
+        <div class="rank-item" draggable="true" data-id="planning"><div class="rank-badge">1</div>Gestion des plannings équipe<span class="rank-drag-icon">⠿</span></div>
+        <div class="rank-item" draggable="true" data-id="ca"><div class="rank-badge">2</div>Suivi du CA et de la rentabilité<span class="rank-drag-icon">⠿</span></div>
+        <div class="rank-item" draggable="true" data-id="stocks"><div class="rank-badge">3</div>Gestion des stocks et commandes<span class="rank-drag-icon">⠿</span></div>
+        <div class="rank-item" draggable="true" data-id="reporting"><div class="rank-badge">4</div>Reporting vers le franchiseur<span class="rank-drag-icon">⠿</span></div>
+        <div class="rank-item" draggable="true" data-id="rh"><div class="rank-badge">5</div>Suivi RH (contrats, formations, paie)<span class="rank-drag-icon">⠿</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Avez-vous l'impression de manquer d'informations pour prendre de bonnes décisions rapidement ?</div>
+      <div class="q-hint">ex. Savoir si vous êtes rentable ce soir, anticiper un manque de personnel…</div>
+      <div id="scale7" class="scale-row">
+        <button type="button" class="scale-btn" data-val="1">1</button>
+        <button type="button" class="scale-btn" data-val="2">2</button>
+        <button type="button" class="scale-btn" data-val="3">3</button>
+        <button type="button" class="scale-btn" data-val="4">4</button>
+        <button type="button" class="scale-btn" data-val="5">5</button>
+      </div>
+      <div class="scale-labels"><span>Jamais</span><span>Très souvent</span></div>
+      <input type="hidden" name="manqueInfo" id="manqueInfoVal">
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Y a-t-il des situations récurrentes qui vous stressent sur le plan opérationnel ?</div>
+      <textarea class="q-textarea" name="stressOp" placeholder="Décrivez les situations les plus fréquentes…"></textarea>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8 ── -->
+  <div class="section-block" data-section="8">
+    <div class="section-header">
+      <div class="section-number">8</div>
+      <span class="section-emoji">💳</span>
+      <div class="section-title">Budget & appétence produit</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Utilisez-vous déjà des outils payants ? Quel budget mensuel ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="budgetActuel"><div class="cb-box radio-inner"></div>Non, aucun outil payant</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetActuel"><div class="cb-box radio-inner"></div>Moins de 50 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetActuel"><div class="cb-box radio-inner"></div>50 – 100 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetActuel"><div class="cb-box radio-inner"></div>100 – 200 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetActuel"><div class="cb-box radio-inner"></div>Plus de 200 €/mois</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Quel budget mensuel seriez-vous prêt(e) à investir pour un outil qui centralise planning, CA, stocks et reporting ?</div>
+      <div class="checkbox-grid cols-2">
+        <label class="cb-label radio-style"><input type="radio" name="budgetSaaS"><div class="cb-box radio-inner"></div>Moins de 50 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetSaaS"><div class="cb-box radio-inner"></div>50 – 100 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetSaaS"><div class="cb-box radio-inner"></div>100 – 150 €/mois</label>
+        <label class="cb-label radio-style"><input type="radio" name="budgetSaaS"><div class="cb-box radio-inner"></div>Plus de 150 €/mois</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Qu'est-ce qui vous ferait adopter un nouvel outil sans hésitation ?</div>
+      <textarea class="q-textarea" name="facteurAdoption" placeholder="Facilité, gain de temps, prix, recommandation réseau, essai gratuit…"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Qu'est-ce qui vous freinerait ?</div>
+      <textarea class="q-textarea" name="frein" placeholder="Temps de prise en main, coût, doutes, résistance de l'équipe…"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Seriez-vous prêt(e) à participer à un test pilote gratuit (2–3 mois) en échange de retours terrain ?</div>
+      <div class="checkbox-grid cols-1">
+        <label class="cb-label radio-style"><input type="radio" name="pilote"><div class="cb-box radio-inner"></div>Oui, avec plaisir !</label>
+        <label class="cb-label radio-style"><input type="radio" name="pilote"><div class="cb-box radio-inner"></div>Oui, sous certaines conditions</label>
+        <label class="cb-label radio-style"><input type="radio" name="pilote"><div class="cb-box radio-inner"></div>Non, pas pour l'instant</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 9 ── -->
+  <div class="section-block" data-section="9">
+    <div class="section-header">
+      <div class="section-number">9</div>
+      <span class="section-emoji">💬</span>
+      <div class="section-title">Remarques & suggestions libres</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Y a-t-il un aspect de votre quotidien que nous n'avons pas abordé ?</div>
+      <textarea class="q-textarea" name="remarques" placeholder="Tout ce qui vous semble important à partager…" style="min-height:120px"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Fonctionnalités spécifiques que vous aimeriez voir dans un outil idéal ?</div>
+      <textarea class="q-textarea" name="features" placeholder="Vos idées, même les plus folles…" style="min-height:120px"></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Votre email pour recevoir les résultats de l'étude <span class="q-hint" style="display:inline">(optionnel)</span></div>
+      <input class="q-input" name="email" type="email" placeholder="vous@exemple.fr">
+    </div>
+  </div>
+
+  <!-- ── SUBMIT ── -->
+  <div class="submit-section">
+    <h3>Merci pour votre temps !</h3>
+    <p>Vos réponses sont précieuses. Elles nous permettront de construire un outil vraiment utile pour les franchisés comme vous.</p>
+    <button type="submit" class="btn-submit">
+      Envoyer mes réponses
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+</form>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <h2>Questionnaire envoyé !</h2>
+  <p>Nous avons bien reçu vos réponses. L'équipe Villacreces Consulting vous recontactera prochainement. Merci de contribuer à construire un meilleur outil pour les franchisés.</p>
+</div>
+
+</main>
+
+<script>
+// ── Checkbox visual toggle ─────────────────────────────────────────────────
+document.querySelectorAll('.cb-label').forEach(label => {
+  const input = label.querySelector('input');
+  if (!input) return;
+  input.addEventListener('change', () => {
+    if (input.type === 'radio') {
+      const name = input.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.cb-label').classList.remove('selected');
+      });
+    }
+    if (input.checked) label.classList.add('selected');
+    else label.classList.remove('selected');
+    updateProgress();
+  });
+});
+
+// ── Scale buttons ─────────────────────────────────────────────────────────
+document.querySelectorAll('.scale-row').forEach(row => {
+  row.querySelectorAll('.scale-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const hiddenId = row.id ? row.id.replace('scale', '') + 'Val' : null;
+      // find sibling hidden input
+      const nextHidden = row.nextElementSibling?.nextElementSibling;
+      if (nextHidden && nextHidden.type === 'hidden') nextHidden.value = btn.dataset.val;
+      updateProgress();
+    });
+  });
+});
+
+// ── Drag & drop ranking ───────────────────────────────────────────────────
+const rankList = document.getElementById('rankList');
+let dragSrc = null;
+rankList.querySelectorAll('.rank-item').forEach(item => {
+  item.addEventListener('dragstart', e => {
+    dragSrc = item;
+    item.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+  });
+  item.addEventListener('dragend', () => {
+    item.classList.remove('dragging');
+    rankList.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+    updateRankBadges();
+  });
+  item.addEventListener('dragover', e => {
+    e.preventDefault();
+    rankList.querySelectorAll('.rank-item').forEach(i => i.classList.remove('drag-over'));
+    item.classList.add('drag-over');
+  });
+  item.addEventListener('drop', e => {
+    e.preventDefault();
+    if (dragSrc !== item) {
+      const items = [...rankList.querySelectorAll('.rank-item')];
+      const srcIdx = items.indexOf(dragSrc);
+      const tgtIdx = items.indexOf(item);
+      if (srcIdx < tgtIdx) rankList.insertBefore(dragSrc, item.nextSibling);
+      else rankList.insertBefore(dragSrc, item);
+    }
+    item.classList.remove('drag-over');
+    updateRankBadges();
+  });
+});
+function updateRankBadges() {
+  rankList.querySelectorAll('.rank-item').forEach((item, i) => {
+    item.querySelector('.rank-badge').textContent = i + 1;
+  });
+}
+
+// ── Intersection Observer for section reveal ───────────────────────────────
+const blocks = document.querySelectorAll('.section-block');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+blocks.forEach(b => observer.observe(b));
+
+// ── Section nav dots ──────────────────────────────────────────────────────
+const nav = document.getElementById('sectionNav');
+blocks.forEach((b, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot';
+  dot.title = 'Section ' + (i + 1);
+  dot.addEventListener('click', () => b.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  nav.appendChild(dot);
+});
+const navDots = nav.querySelectorAll('.nav-dot');
+const dotObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = [...blocks].indexOf(e.target);
+      navDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+  });
+}, { threshold: 0.5 });
+blocks.forEach(b => dotObserver.observe(b));
+
+// ── Progress bar ──────────────────────────────────────────────────────────
+function updateProgress() {
+  let filled = 0;
+  blocks.forEach(block => {
+    const hasText = [...block.querySelectorAll('input[type="text"],input[type="email"],textarea')]
+      .some(i => i.value.trim().length > 0);
+    const hasCheck = [...block.querySelectorAll('input[type="checkbox"],input[type="radio"]')]
+      .some(i => i.checked);
+    if (hasText || hasCheck) filled++;
+  });
+  const pct = Math.round((filled / 9) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = filled + ' / 9 sections';
+}
+document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', updateProgress));
+
+// ── Form submit → Formsubmit.co (100% gratuit, email direct) ─────────────
+document.getElementById('mainForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = 'Envoi en cours…';
+  btn.disabled = true;
+
+  // Collect all named inputs
+  const fd = new FormData(e.target);
+
+  // Ranking order (drag & drop)
+  const ranking = [...rankList.querySelectorAll('.rank-item')]
+    .map((item, i) => `${i+1}. ${item.textContent.replace('⠿','').trim()}`)
+    .join(' | ');
+  fd.append('Priorités classées', ranking);
+
+  // Selections (checkboxes sans name)
+  const checkedLabels = [...document.querySelectorAll('.cb-label.selected')]
+    .map(l => l.textContent.trim()).join(', ');
+  fd.append('Sélections cochées', checkedLabels);
+
+  // Formsubmit config
+  fd.append('_subject', '🍽️ Nouveau questionnaire FranchiseOS reçu');
+  fd.append('_captcha', 'false');
+  fd.append('_template', 'table');
+
+  try {
+    const res = await fetch('https://formsubmit.co/cvagency33@gmail.com', {
+      method: 'POST',
+      body: fd
+    });
+
+    if (res.ok || res.status === 200) {
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      btn.textContent = 'Erreur — réessayez';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = 'Erreur réseau — réessayez';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
